@@ -32,3 +32,24 @@ My guesses and what happened are in `notes.md`.
 - **Spacing, angle, and number of orbits:** in `main()`, one line per menu choice
 
 Systems near the edge are chaotic, so even a tiny change in the calculation can change whether they survive. Changing the steps per orbit can flip their result.
+
+## Mission report
+
+**Does the program work?**<br>
+Yes, all six menu choices work.
+
+**What breaks?**<br>
+Only the planets.
+
+**What problems remain?**<br>
+Systems right at the edge can go either way, so the exact switch point isn't certain.
+
+**What did I learn?**<br>
+A lot about Python. This is my first project with it.
+
+**What could improve it?**<br>
+Using it for something real, like testing planet systems that astronomers have actually found.
+
+## License
+
+This project uses the [MIT License](LICENSE).
