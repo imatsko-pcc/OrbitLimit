@@ -1,0 +1,5 @@
+planets
+planets.exe
+*.pdb
+__pycache__/
+.venv/
