@@ -102,6 +102,34 @@ def drawGraph(name):
     plt.show()
 
 
+# graphs k across the bottom and the percent that survived up the side
+def drawAngleGraph(name):
+    spacings, percents = [], []
+    with open("results/" + name + ".csv") as file:
+        for row in csv.DictReader(file):
+            spacings.append(float(row["k"]))
+            percents.append(float(row["percent"]))
+
+    plt.figure(figsize=(9, 5.5))
+    plt.plot(spacings, percents, "o-", color="#257de0", label="Survived 1,000 orbits")
+    plt.axvline(THEORY_K, color="gray", linestyle="--", label="k = 3.46 (theory: safe to the right)")
+
+    # labels
+    plt.ylim(-4, 104)
+    plt.yticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
+    plt.xlabel("Spacing k (mutual Hill radii)")
+    plt.ylabel("Systems that survived")
+    plt.title("50 starting angles at each spacing", pad=32)
+    plt.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False)
+    plt.grid(axis="y", alpha=0.3)
+    plt.tight_layout()
+
+    # saves the picture and then shows it
+    plt.savefig("results/" + name + ".png", dpi=150)
+    print("Graph saved to results/" + name + ".png (close the graph window to finish)")
+    plt.show()
+
+
 # main part of the program
 compileProgram()
 
@@ -112,4 +140,8 @@ after = getSaveTimes()
 # graphs the file that just got saved (choice 1 doesn't save a file, so there is no graph)
 for fileName in after:
     if after[fileName] != before.get(fileName):
-        drawGraph(fileName.replace(".csv", ""))
+        name = fileName.replace(".csv", "")
+        if name == "fiftyangles":
+            drawAngleGraph(name)
+        else:
+            drawGraph(name)

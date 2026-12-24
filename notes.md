@@ -24,8 +24,10 @@ Real systems can have more planets, tilted orbits, and orbits that are not circl
 
 If a system survives 1,000 orbits, how do you know it will not fail after a million?
 
-## Next test
+## The 50 angles test
 
-I have only tested two starting angles, so chance could affect my results. The next test uses 50 starting angles for each k and measures the percent that survive.
+I had only tested two starting angles, so chance could have affected my results. This test used 50 starting angles for each k and measured the percent that survived.
 
 **My prediction before seeing the results:** at k = 3.0, about 10% will survive.
+
+**Result:** 62% survived at k = 3.0. My prediction was too low. At k = 2.9 only 12% survived, and from k = 3.1 up every system survived. The change from mostly failing to always surviving happens over a small range, between about 2.9 and 3.1.

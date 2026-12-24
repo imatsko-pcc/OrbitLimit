@@ -4,7 +4,7 @@ How close can two planets orbit before their gravity makes the system unstable?
 
 ## Summary
 
-I simulated two planets orbiting a star at 31 different spacings and measured how long each system lasted. Systems became stable at a spacing of about 3 mutual Hill radii. Theory guarantees safety above 3.46, so some systems survived without that guarantee. Single systems near the limit were unpredictable, but the limit itself stayed at 2.91 or 2.92 when I changed the step size.
+I simulated two planets orbiting a star at 31 different spacings and measured how long each system lasted. Systems became stable at a spacing of about 3 mutual Hill radii. Theory guarantees safety above 3.46, so some systems survived without that guarantee. I then tested 50 starting angles at each spacing. The share of systems that survived rose from 12% at 2.9 to 62% at 3.0 and 100% at 3.1, so the limit is a narrow range and not a single point.
 
 ## 1. Why I built it
 
@@ -42,6 +42,8 @@ The setup and formulas came from a written project plan. The research behind the
 
 **The side axis uses a log scale**, where each line is 10 times the one below it. Results ranged from 2 orbits to 1,000. On a normal scale, most of the failed systems would be squeezed together at the bottom.
 
+**The 50 angles graph uses percent survived on its side axis.** Each spacing has 50 results instead of one, and a percent shows them all in a single point.
+
 **Blue circles** survived the full test. They sit at 1,000 because the test ends there. **Orange squares** failed. **The dashed line** marks 3.46, so the simulation can be compared with theory.
 
 ## 5. Results
@@ -76,6 +78,23 @@ With planet 2 starting at 90 degrees instead of 180, the system at k = 3.0 faile
 
 All eight systems from k = 3.0 to 3.7 also survived 10,000 orbits.
 
+### 50 starting angles
+
+![Percent of systems that survived at each spacing](results/fiftyangles.png)
+
+The angle test showed that one starting position is not enough to locate the limit. I ran 50 angles, spread evenly around the full circle, at each of the 31 spacings. That is 1,550 systems.
+
+| Spacing (k) | Survived |
+|---|---|
+| 2.0 to 2.8 | 0% to 8% |
+| 2.9 | 12% |
+| 3.0 | 62% |
+| 3.1 to 5.0 | 100% |
+
+I predicted that 10% would survive at k = 3.0. The result was 62%. The starting angle changes when the planets first pass each other, and near the limit that is enough to decide the outcome. Below the limit most angles fail, and above it none do.
+
+A second run in steps of 0.01 placed the last failure at k = 3.05. Repeating the main test with 100, 400, and 800 steps per orbit gave 60% to 66% at k = 3.0, and 100% at every spacing from 3.1 up.
+
 ## 6. What broke and how I fixed it
 
 ### The planet drifted away from the star
@@ -100,7 +119,7 @@ All eight systems from k = 3.0 to 3.7 also survived 10,000 orbits.
 
 **Cause:** This is the same chaos. A new step size creates slightly different errors, which is enough to change a single system near the limit.
 
-**Fix:** No step size removes chaos, so I tested whether the overall result depended on it. I repeated 111 systems at six step sizes from 100 to 3,200 per orbit. Single systems changed, but the last one to fail was always k = 2.91 or 2.92.
+**Fix:** No step size removes chaos, so I tested whether the overall result depended on it. I repeated 111 systems at six step sizes from 100 to 3,200 per orbit. Single systems changed, but the last one to fail was always k = 2.91 or 2.92 for that starting angle.
 
 ### Others who ran into this
 
@@ -119,7 +138,7 @@ They also used stability to learn about the planets. If the planets were too hea
 
 ## 8. Limits and next steps
 
-* Only two starting angles have been tested. The next step is 50 angles for each spacing.
+* The 50 angles test uses one planet mass. The next step is to repeat it with lighter planets, and then with a real system such as Kepler-36.
 * Both planets have the same mass and move on a flat plane.
 * The simulation stops when the planets come close, so it does not show whether they collide or one is ejected.
 * Most runs last 1,000 orbits, while real systems last for billions of years.
@@ -128,7 +147,7 @@ They also used stability to learn about the planets. If the planets were too hea
 
 1. Open this folder in VS Code and install the Python extension if asked.
 2. The first time only, select **Terminal > Run Task > Install requirements**. This includes a C++ compiler.
-3. Press **F5** and choose 2 for the main experiment.
+3. Press **F5** and choose 2 for the main experiment or 7 for the 50 angles test.
 
 `planets.cpp` runs the physics. `run.py` builds it and draws the graphs, and was my first Python project. `notes.md` contains my observations and predictions. Graphs and data are saved in `results`.
 

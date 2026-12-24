@@ -33,6 +33,7 @@ const int PLANET1 = 1;
 const int PLANET2 = 2;
 
 const int STEPS_PER_ORBIT = 200;
+const int NUMBER_OF_ANGLES = 50; // starting angles tested for each k in choice 7
 const double TIME_STEP = 2 * PI / STEPS_PER_ORBIT; // how much time passes each step
 
 // functions that set up the planets
@@ -53,6 +54,8 @@ void leapfrogStep(const double mass[], double x[], double y[], double vx[], doub
 double runOnePlanet(bool useLeapfrog); // returns the distance from the star after 100 orbits
 double runTwoPlanets(double k, double planetMass, double angle, int maxOrbits, bool& survived); // returns how many orbits it lasted
 void runExperiment(double firstK, double lastK, double stepK, double planetMass, double angle, int maxOrbits, std::string fileName);
+double percentSurvived(double k); // returns the percent of starting angles that survived
+void runAngleExperiment(double firstK, double lastK, double stepK, std::string fileName);
 
 // functions for the output
 void showMenu();
@@ -72,8 +75,8 @@ int main() {
     // user input
     showMenu();
     cin >> choice;
-    while (cin && (choice < 1 || choice > 6)) { // keeps asking until the choice is between 1 and 6
-        cout << "Invalid choice. Enter a number from 1 to 6: ";
+    while (cin && (choice < 1 || choice > 7)) { // keeps asking until the choice is between 1 and 7
+        cout << "Invalid choice. Enter a number from 1 to 7: ";
         cin >> choice;
     }
 
@@ -91,6 +94,8 @@ int main() {
         runExperiment(2.0, 5.0, 0.1, PLANET_MASS, 90, 1000, "results/angle.csv"); // different angle
     } else if (choice == 6) {
         runExperiment(3.0, 3.7, 0.1, PLANET_MASS, 180, 10000, "results/longer.csv"); // more orbits
+    } else if (choice == 7) {
+        runAngleExperiment(2.0, 5.0, 0.1, "results/fiftyangles.csv"); // 50 angles for each k
     }
 
     return 0;
@@ -106,7 +111,8 @@ void showMenu() {
     cout << "4. Planets 10 times lighter" << endl;
     cout << "5. Planet 2 starts at a different angle" << endl;
     cout << "6. Survivors near the edge for 10,000 orbits" << endl;
-    cout << "Enter your choice (1-6): ";
+    cout << "7. 50 starting angles for each spacing (takes about 15 seconds)" << endl;
+    cout << "Enter your choice (1-7): ";
 }
 
 // ---------------------------------------------------------------
@@ -355,6 +361,68 @@ void runExperiment(double firstK, double lastK, double stepK, double planetMass,
     if (survivedCount > 0) {
         cout << "Smallest k that survived: " << smallestSurvived << endl;
     }
+    cout << "Saved to " << fileName << endl;
+}
+
+/**
+* @brief Runs one spacing with 50 different starting angles, spread evenly around the full circle.
+* @pre k is the spacing.
+* @post Returns the percent of the 50 systems that survived 1,000 orbits.
+*/
+double percentSurvived(double k) {
+    // declaring variables
+    double angle;
+    bool survived;
+    int survivedCount = 0;
+
+    for (int i = 0; i < NUMBER_OF_ANGLES; i++) {
+        angle = i * 360.0 / NUMBER_OF_ANGLES; // 0, 7.2, 14.4, and so on
+        runTwoPlanets(k, PLANET_MASS, angle, 1000, survived);
+        if (survived) {
+            survivedCount++;
+        }
+    }
+
+    return static_cast<double>(survivedCount) / NUMBER_OF_ANGLES * 100; // turns the count into a percent
+}
+
+/**
+* @brief Finds the percent that survived for every k, prints the table, and saves it to a file for the graph.
+* @pre firstK is less than lastK, and the results folder exists.
+* @post The file has one line for each k: spacing, percent survived.
+*/
+void runAngleExperiment(double firstK, double lastK, double stepK, std::string fileName) {
+    using namespace std;
+
+    // declaring variables
+    ofstream outFile;
+    double k, percent;
+    int numberOfSpacings = static_cast<int>((lastK - firstK) / stepK + 0.5) + 1; // + 0.5 rounds it properly
+
+    // opening the file
+    outFile.open(fileName.c_str());
+    if (outFile.fail()) {
+        cout << "Could not open " << fileName << ". Make sure there is a results folder." << endl;
+        return;
+    }
+    outFile.setf(ios::fixed);
+    outFile.precision(4);
+    outFile << "k,percent" << endl;
+
+    // tests one spacing at a time
+    cout.unsetf(ios::showpoint); // prints 62% instead of 62.%
+    cout << "\nk\tSurvived" << endl;
+    for (int i = 0; i < numberOfSpacings; i++) {
+        k = firstK + i * stepK;
+        percent = percentSurvived(k);
+
+        cout.precision(2);
+        cout << k << "\t";
+        cout.precision(0);
+        cout << percent << "%" << endl;
+        outFile << k << "," << percent << endl;
+    }
+    outFile.close();
     cout << "Saved to " << fileName << endl;
 }
 
