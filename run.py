@@ -18,6 +18,15 @@ import matplotlib.pyplot as plt
 
 THEORY_K = 3.46  # theory says two planets are safe above this spacing
 
+# title of the graph for each file
+TITLES = {
+    "spacing": "How long two planets lasted at each spacing",
+    "zoom": "Zoomed in near the switch (steps of 0.01)",
+    "lighter": "Planets 10 times lighter",
+    "angle": "Planet 2 starting at 90 degrees",
+    "longer": "Survivors near the edge for 10,000 orbits",
+}
+
 # everything runs from the folder that this file is in
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs("results", exist_ok=True)
@@ -79,9 +88,10 @@ def drawGraph(name):
     # labels
     plt.yscale("log")
     plt.ylim(bottom=1)
+    plt.gca().yaxis.set_major_formatter("{x:,.0f}")  # shows 1,000 instead of 10^3
     plt.xlabel("Spacing k (mutual Hill radii)")
     plt.ylabel("Orbits survived (log scale)")
-    plt.title("How long two planets lasted: " + name, pad=32)
+    plt.title(TITLES[name], pad=32)
     plt.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, frameon=False)
     plt.grid(axis="y", alpha=0.3)
     plt.tight_layout()

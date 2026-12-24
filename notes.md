@@ -1,6 +1,6 @@
 # Notes
 
-My guess for Part 5, before running it:
+My guess before running the extra experiments (menu choices 3 to 6):
 
 
 1. Where did your systems switch from breaking to surviving?

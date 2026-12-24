@@ -56,7 +56,7 @@ void runExperiment(double firstK, double lastK, double stepK, double planetMass,
 
 // functions for the output
 void showMenu();
-void showPart1();
+void showMethodTest();
 
 int main() {
     using namespace std;
@@ -80,7 +80,7 @@ int main() {
     // each choice runs a different experiment
     // order: first k, last k, step, planet mass, angle, max orbits, file name
     if (choice == 1) {
-        showPart1();
+        showMethodTest();
     } else if (choice == 2) {
         runExperiment(2.0, 5.0, 0.1, PLANET_MASS, 180, 1000, "results/spacing.csv");
     } else if (choice == 3) {
@@ -100,12 +100,12 @@ int main() {
 void showMenu() {
     using namespace std;
     cout << "PLANET SPACING" << endl;
-    cout << "1. Part 1: one planet, Euler vs leapfrog" << endl;
-    cout << "2. Parts 2-4: the main experiment (k = 2.0 to 5.0)" << endl;
-    cout << "3. Part 5: zoom in near the switch (steps of 0.01)" << endl;
-    cout << "4. Part 5: planets 10 times lighter" << endl;
-    cout << "5. Part 5: planet 2 starts at a different angle" << endl;
-    cout << "6. Part 5: survivors near the edge for 10,000 orbits" << endl;
+    cout << "1. Test: one planet, Euler vs leapfrog" << endl;
+    cout << "2. Main experiment (k = 2.0 to 5.0)" << endl;
+    cout << "3. Zoom in near the switch (steps of 0.01)" << endl;
+    cout << "4. Planets 10 times lighter" << endl;
+    cout << "5. Planet 2 starts at a different angle" << endl;
+    cout << "6. Survivors near the edge for 10,000 orbits" << endl;
     cout << "Enter your choice (1-6): ";
 }
 
@@ -228,7 +228,7 @@ void leapfrogStep(const double mass[], double x[], double y[], double vx[], doub
 // ---------------------------------------------------------------
 
 /**
-* @brief Part 1: runs one planet for 100 orbits.
+* @brief Runs one planet for 100 orbits.
 * @pre useLeapfrog is true for leapfrog and false for Euler.
 * @post Returns the planet's distance from the star at the end. It should still be 1.000.
 */
@@ -255,7 +255,7 @@ double runOnePlanet(bool useLeapfrog) {
 }
 
 /**
-* @brief Parts 2 and 3: runs two planets until they get too close or reach maxOrbits.
+* @brief Runs two planets until they get too close or reach maxOrbits.
 * @pre k is the spacing, planetMass is the mass of each planet, and angle is where planet 2 starts in degrees.
 * @post Returns how many orbits it lasted. survived is true if it made it to maxOrbits.
 */
@@ -290,7 +290,7 @@ double runTwoPlanets(double k, double planetMass, double angle, int maxOrbits, b
 }
 
 /**
-* @brief Part 4: runs a system for every k, prints the table, and saves it to a file for the graph.
+* @brief Runs a system for every k, prints the table, and saves it to a file for the graph.
 * @pre firstK is less than lastK, and the results folder exists.
 * @post The file has one line for each k: spacing, distance of planet 2, Hill radius, orbits, survived (1 or 0).
 */
@@ -358,8 +358,8 @@ void runExperiment(double firstK, double lastK, double stepK, double planetMass,
     cout << "Saved to " << fileName << endl;
 }
 
-// Part 1: compares both methods, only leapfrog should stay at 1.000
-void showPart1() {
+// compares both methods with one planet, only leapfrog should stay at 1.000
+void showMethodTest() {
     using namespace std;
     cout.precision(3);
     cout << "\nDistance from the star after 100 orbits (should be 1.000)" << endl;
