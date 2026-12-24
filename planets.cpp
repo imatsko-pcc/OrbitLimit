@@ -1,7 +1,7 @@
 /**
 * @file planets.cpp
 * @author imatsko
-* @brief Planet Spacing: how close can two planets orbit before their gravity wrecks the system?
+* @brief Orbit Limit: how close can two planets orbit before their gravity makes the system unstable?
 * @version 0.2
 * @date 2026-12-24
 * @copyright Copyright (c) 2026
@@ -99,7 +99,7 @@ int main() {
 // prints the choices
 void showMenu() {
     using namespace std;
-    cout << "PLANET SPACING" << endl;
+    cout << "ORBIT LIMIT" << endl;
     cout << "1. Test: one planet, Euler vs leapfrog" << endl;
     cout << "2. Main experiment (k = 2.0 to 5.0)" << endl;
     cout << "3. Zoom in near the switch (steps of 0.01)" << endl;

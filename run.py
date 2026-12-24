@@ -1,6 +1,6 @@
 # file:    run.py
 # author:  imatsko
-# brief:   Planet Spacing: compiles planets.cpp, runs it, and then graphs the results
+# brief:   Orbit Limit: compiles planets.cpp, runs it, and then graphs the results
 # date:    2026-12-24
 #
 # planets.cpp does all of the physics. This file only does 3 things:
