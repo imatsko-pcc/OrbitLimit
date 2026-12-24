@@ -10,6 +10,20 @@ This project simulates a star and two planets, starting with the planets close t
 
 Systems switched from breaking to surviving at a spacing of about 3 mutual Hill radii. Theory says two planets on circular orbits are safe from close encounters above 3.46.
 
+### Extra experiments
+
+**Planets 10 times lighter:** the switch moved up a little, with systems breaking up to k = 3.1, but k = 2.5 survived even though wider systems broke.
+
+![Results with planets 10 times lighter](results/lighter.png)
+
+**Different starting angle:** starting planet 2 at 90 degrees instead of on the opposite side made k = 3.0 break, so where the planets start matters too.
+
+![Results with planet 2 starting at 90 degrees](results/angle.png)
+
+**Longer runs:** all eight systems from k = 3.0 to 3.7 also survived 10,000 orbits.
+
+![Results for 10,000 orbits](results/longer.png)
+
 ## How it works
 
 - `planets.cpp` calculates the gravity between all three objects, moves them with the leapfrog method, and saves the results.
@@ -24,7 +38,7 @@ Systems switched from breaking to surviving at a spacing of about 3 mutual Hill 
 
 The graph opens when the run finishes and is saved in `results`.
 
-My guesses and what happened are in `notes.md`.
+What I found is in `notes.md`.
 
 ## Change the settings
 
@@ -42,7 +56,7 @@ Yes, all six menu choices work.
 Only the planets.
 
 **What problems remain?**<br>
-Systems right at the edge can go either way, so the exact switch point isn't certain.
+Single systems near the edge can flip when the step size changes, but the edge itself barely moves. With six step sizes from 100 to 3,200 per orbit, the last system to break was always k = 2.91 or 2.92. The starting angle does move it, and I've only tried two angles.
 
 **What did I learn?**<br>
 A lot about Python. This is my first project with it.

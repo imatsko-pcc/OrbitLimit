@@ -17,9 +17,14 @@ it's messy near the edge.
 Two things. With Euler's method, one planet by itself drifted from distance 1 to 5.4,
 which is an error from the method and not real physics. Leapfrog kept it at 1.000.
 Also, k = 2.9 broke with 200 steps per orbit but survived with 400. Running the same
-system with different step sizes showed that the edge is chaotic.
+system with six different step sizes (100 to 3,200 per orbit) showed that single systems
+near the edge can flip, but the last one to break was always k = 2.91 or 2.92.
 
 5. What does your simulation leave out that a real system has?
 Real systems can have more planets, tilted orbits, and orbits that aren't circles. Mine
 is flat with only two planets. It also stops at 1,000 orbits, but real systems last for
-billions of years, and it stops when the
+billions of years. And it stops when the planets get close, instead of showing if they
+crash or one gets thrown out.
+
+6. What would you want to ask an astronomer about this?
+If a system survives 1,000 orbits, how do you know it won't break after a million?
