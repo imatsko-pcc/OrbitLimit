@@ -4,6 +4,14 @@ How close can two planets orbit before their gravity wrecks the system?
 
 This project simulates a star and two planets, starting with the planets close together and moving them farther apart each run. A system "breaks" when the planets get within one mutual Hill radius of each other, roughly where their pull on each other starts to compete with the star's. If that doesn't happen within 1,000 orbits, the system survived.
 
+## Why I did this
+
+In my team's game, the planets pull on the probe but not on each other. I wanted to know what happens when the planets pull on each other too, and how close they can get before their orbits become unstable.
+
+## How this can help researchers
+
+When astronomers find planets around another star, they can run simulations like this to check if the system could really last. If the measured masses and distances make it fall apart quickly, some of those measurements might be off. Researchers use much more detailed tools than mine, but this is a small version of the same idea that other students can run and change.
+
 ## Results
 
 ![Planet spacing vs. orbits survived](results/spacing.png)

@@ -34,3 +34,10 @@ crash or one gets thrown out.
 **6. What would you want to ask an astronomer about this?**
 
 If a system survives 1,000 orbits, how do you know it won't break after a million?
+
+## What I'm testing next
+
+I only tried two starting angles, so luck could be a big part of my results. Next I'm running
+50 starting angles for each k and counting what percent survive.
+
+**My guess before seeing the results:** at k = 3.0, about 10% will survive.
