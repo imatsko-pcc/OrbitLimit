@@ -102,6 +102,13 @@ All eight systems from k = 3.0 to 3.7 also survived 10,000 orbits.
 
 **Fix:** No step size removes chaos, so I tested whether the overall result depended on it. I repeated 111 systems at six step sizes from 100 to 3,200 per orbit. Single systems changed, but the last one to fail was always k = 2.91 or 2.92.
 
+### Others who ran into this
+
+These are known problems. I found these discussions after my fixes were in place, and they reached the same solutions.
+
+* **Drifting planets:** a programmer building a solar system in Java saw the orbits keep growing. The cause was Euler's method, and leapfrog was suggested. [Physics Forums](https://www.physicsforums.com/threads/simulating-the-solar-system-with-n-body-simulation-in-java.803159/post-5042482)
+* **Different compiler results:** a programmer got different numbers after a compiler update. The same setting, `-ffp-contract=off`, fixed it. [LLVM issue 91824](https://github.com/llvm/llvm-project/issues/91824)
+
 ## 7. What it means
 
 The results agree with theory. No system above 3.46 failed. The systems that survived below it do not break the rule, because the rule only says when planets are safe. It does not say that closer planets must fail.
