@@ -1,0 +1,2 @@
+matplotlib>=3.7
+ziglang  # C++ compiler, only used if g++ and clang++ are not installed
