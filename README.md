@@ -32,7 +32,7 @@ The setup and formulas came from a written project plan. The research behind the
 
 **Question the result.** After finding the limit, I tested whether it came from physics or from my settings.
 
-## 4. How I designed the graphs
+## 4. The Graph
 
 **The bottom axis is spacing (k)** because it is the one thing I controlled. I used mutual Hill radii instead of plain distance because heavier planets need more room. For example, k = 3 places planet 2 at a distance of 1.30 for my main planets but 1.13 for the lighter ones. Using k makes the two tests comparable and lets the 3.46 line apply to both.
 
@@ -116,7 +116,7 @@ return static_cast<double>(survivedCount) / NUMBER_OF_ANGLES * 100;
 3. **Count it.** The count goes up by one only when the system survives.
 4. **Turn it into a percent.** At k = 3.0, 31 of 50 systems survived, which is 62%. The count is changed to a decimal first, because dividing two whole numbers in C++ drops the fraction and would give 0.
 
-## 6. What broke and how I fixed it
+## 6. Debugging
 
 ### The planet drifted away from the star
 
@@ -149,7 +149,7 @@ These are known problems. I found these discussions after my fixes were in place
 * **Drifting planets:** a programmer building a solar system in Java saw the orbits keep growing. The cause was Euler's method, and leapfrog was suggested. [Physics Forums](https://www.physicsforums.com/threads/simulating-the-solar-system-with-n-body-simulation-in-java.803159/post-5042482)
 * **Different compiler results:** a programmer got different numbers after a compiler update. The same setting, `-ffp-contract=off`, fixed it. [LLVM issue 91824](https://github.com/llvm/llvm-project/issues/91824)
 
-## 7. What it means
+## 7. What does this mean?
 
 The results agree with theory. No system above 3.46 failed. The systems that survived below it do not break the rule, because the rule only says when planets are safe. It does not say that closer planets must fail.
 
@@ -157,14 +157,7 @@ The same pattern appears in research on Kepler-36, a real star with two planets 
 
 They also used stability to learn about the planets. If the planets were too heavy, the system could not last, so their masses had to be below a certain limit. My project is a much simpler version of the same idea, in code that students can run and change.
 
-## 8. Limits and next steps
-
-* The 50 angles test uses one planet mass. The next step is to repeat it with lighter planets, and then with a real system such as Kepler-36.
-* Both planets have the same mass and move on a flat plane.
-* The simulation stops when the planets come close, so it does not show whether they collide or one is ejected.
-* Most runs last 1,000 orbits, while real systems last for billions of years.
-
-## 9. Run it yourself
+## 8. How to Run This Yourself
 
 1. Open this folder in VS Code and install the Python extension if asked.
 2. The first time only, select **Terminal > Run Task > Install requirements**. This includes a C++ compiler.
