@@ -95,6 +95,27 @@ I predicted that 10% would survive at k = 3.0. The result was 62%. The starting 
 
 A second run in steps of 0.01 placed the last failure at k = 3.05. Repeating the main test with 100, 400, and 800 steps per orbit gave 60% to 66% at k = 3.0, and 100% at every spacing from 3.1 up.
 
+#### How the test works
+
+The function `percentSurvived` in `planets.cpp` produces each point on this graph. It takes one spacing, tests 50 starting angles, counts the systems that survive, and turns the count into a percent.
+
+```cpp
+for (int i = 0; i < NUMBER_OF_ANGLES; i++) {
+    angle = i * 360.0 / NUMBER_OF_ANGLES;
+    runTwoPlanets(k, PLANET_MASS, angle, 1000, survived);
+    if (survived) {
+        survivedCount++;
+    }
+}
+
+return static_cast<double>(survivedCount) / NUMBER_OF_ANGLES * 100;
+```
+
+1. **Choose the angle.** A full circle is 360 degrees, so 50 angles are 7.2 degrees apart.
+2. **Run the system.** `runTwoPlanets` simulates up to 1,000 orbits and sets `survived` to true or false.
+3. **Count it.** The count goes up by one only when the system survives.
+4. **Turn it into a percent.** At k = 3.0, 31 of 50 systems survived, which is 62%. The count is changed to a decimal first, because dividing two whole numbers in C++ drops the fraction and would give 0.
+
 ## 6. What broke and how I fixed it
 
 ### The planet drifted away from the star
