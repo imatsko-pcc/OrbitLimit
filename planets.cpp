@@ -33,7 +33,7 @@ const int PLANET1 = 1;
 const int PLANET2 = 2;
 
 const int STEPS_PER_ORBIT = 200;
-const int NUMBER_OF_ANGLES = 50; // starting angles tested for each k in choice 7
+const int NUMBER_OF_ANGLES = 50; // starting angles tested for each k in choices 7 and 8
 const double TIME_STEP = 2 * PI / STEPS_PER_ORBIT; // how much time passes each step
 
 // functions that set up the planets
@@ -75,8 +75,8 @@ int main() {
     // user input
     showMenu();
     cin >> choice;
-    while (cin && (choice < 1 || choice > 7)) { // keeps asking until the choice is between 1 and 7
-        cout << "Invalid choice. Enter a number from 1 to 7: ";
+    while (cin && (choice < 1 || choice > 8)) { // keeps asking until the choice is between 1 and 8
+        cout << "Invalid choice. Enter a number from 1 to 8: ";
         cin >> choice;
     }
 
@@ -96,6 +96,8 @@ int main() {
         runExperiment(3.0, 3.7, 0.1, PLANET_MASS, 180, 10000, "results/longer.csv"); // more orbits
     } else if (choice == 7) {
         runAngleExperiment(2.0, 5.0, 0.1, "results/fiftyangles.csv"); // 50 angles for each k
+    } else if (choice == 8) {
+        runAngleExperiment(2.9, 3.2, 0.01, "results/fiftyangleszoom.csv"); // same test, smaller steps
     }
 
     return 0;
@@ -112,7 +114,8 @@ void showMenu() {
     cout << "5. Planet 2 starts at a different angle" << endl;
     cout << "6. Survivors near the edge for 10,000 orbits" << endl;
     cout << "7. 50 starting angles for each spacing (takes about 15 seconds)" << endl;
-    cout << "Enter your choice (1-7): ";
+    cout << "8. 50 starting angles, zoomed in near the limit (takes about 20 seconds)" << endl;
+    cout << "Enter your choice (1-8): ";
 }
 
 // ---------------------------------------------------------------

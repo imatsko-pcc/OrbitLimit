@@ -9,6 +9,7 @@
 #   3. graph the file that it saved
 
 import csv
+import math
 import os
 import shutil
 import subprocess
@@ -16,7 +17,7 @@ import sys
 
 import matplotlib.pyplot as plt
 
-THEORY_K = 3.46  # theory says two planets are safe above this spacing
+PLANET_MASS = 0.001  # same as planets.cpp (star = 1)
 
 # title of the graph for each file
 TITLES = {
@@ -25,6 +26,8 @@ TITLES = {
     "lighter": "Planets 10 times lighter",
     "angle": "Planet 2 starting at 90 degrees",
     "longer": "Survivors near the edge for 10,000 orbits",
+    "fiftyangles": "50 starting angles at each spacing",
+    "fiftyangleszoom": "50 starting angles near the limit (steps of 0.01)",
 }
 
 # everything runs from the folder that this file is in
@@ -55,6 +58,19 @@ def getSaveTimes():
     return saveTimes
 
 
+# the theory limit for two planets: 2 x sqrt(3) / (1 + 2 x sqrt(3) x X)
+# this is equation 5 in Obertas et al. (2017), reference 3 in the README
+def theoryLimit(planetMass):
+    X = (2 * planetMass / 3) ** (1 / 3) / 2
+    return 2 * math.sqrt(3) / (1 + 2 * math.sqrt(3) * X)
+
+
+# draws the dashed line for the theory limit
+def drawTheoryLine(planetMass):
+    limit = theoryLimit(planetMass)
+    plt.axvline(limit, color="gray", linestyle="--", label=f"Theory limit (k = {limit:.2f})")
+
+
 # reads the file and splits it into systems that broke and systems that survived
 def readResults(fileName):
     brokeK, brokeOrbits = [], []
@@ -83,7 +99,10 @@ def drawGraph(name):
     plt.plot(survivedK, survivedOrbits, "o", color="#257de0", label="Survived")
 
     # vertical line for the theory
-    plt.axvline(THEORY_K, color="gray", linestyle="--", label="k = 3.46 (theory: safe to the right)")
+    if name == "lighter":
+        drawTheoryLine(PLANET_MASS / 10)
+    else:
+        drawTheoryLine(PLANET_MASS)
 
     # labels
     plt.yscale("log")
@@ -112,14 +131,14 @@ def drawAngleGraph(name):
 
     plt.figure(figsize=(9, 5.5))
     plt.plot(spacings, percents, "o-", color="#257de0", label="Survived 1,000 orbits")
-    plt.axvline(THEORY_K, color="gray", linestyle="--", label="k = 3.46 (theory: safe to the right)")
+    drawTheoryLine(PLANET_MASS)
 
     # labels
     plt.ylim(-4, 104)
     plt.yticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
     plt.xlabel("Spacing k (mutual Hill radii)")
     plt.ylabel("Systems that survived")
-    plt.title("50 starting angles at each spacing", pad=32)
+    plt.title(TITLES[name], pad=32)
     plt.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False)
     plt.grid(axis="y", alpha=0.3)
     plt.tight_layout()
@@ -141,7 +160,7 @@ after = getSaveTimes()
 for fileName in after:
     if after[fileName] != before.get(fileName):
         name = fileName.replace(".csv", "")
-        if name == "fiftyangles":
+        if name.startswith("fiftyangles"):
             drawAngleGraph(name)
         else:
             drawGraph(name)
